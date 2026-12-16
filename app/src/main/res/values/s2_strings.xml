@@ -31,15 +31,21 @@
 
     <!-- Profil et préférences -->
     <string name="s2_profile_title">Mon Profil</string>
+    <string name="s2_profile_subtitle">Gérez vos informations personnelles et vos préférences</string>
+    <string name="s2_profile_email_label">Adresse e-mail</string>
     <string name="s2_profile_role_label">Rôle du compte</string>
     <string name="s2_profile_notifications">Activer les notifications et rappels</string>
     <string name="s2_btn_save_profile">Enregistrer les modifications</string>
+    <string name="s2_btn_open_admin">Ouvrir l\'espace Administrateur</string>
     <string name="s2_btn_logout">Se déconnecter</string>
     <string name="s2_profile_saved">Profil mis à jour avec succès.</string>
+    <string name="s2_logout_confirm_title">Déconnexion</string>
+    <string name="s2_logout_confirm_msg">Voulez-vous vraiment vous déconnecter de votre compte ?</string>
 
     <!-- Administration -->
     <string name="s2_admin_title">Espace Administrateur</string>
     <string name="s2_admin_subtitle">Gestion des utilisateurs et des catégories communes</string>
+    <string name="s2_admin_stats_section">Statistiques globales anonymisées</string>
     <string name="s2_admin_users_section">Utilisateurs enregistrés</string>
     <string name="s2_admin_categories_section">Catégories communes</string>
     <string name="s2_hint_new_category">Nom de la nouvelle catégorie</string>
