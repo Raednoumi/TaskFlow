@@ -19,6 +19,7 @@ import com.isg.taskflow.core.model.User;
 import com.isg.taskflow.data.remote.FirebaseAuthManager;
 import com.isg.taskflow.data.remote.FirestoreUserRemoteSource;
 import com.isg.taskflow.databinding.S2ActivityProfileBinding;
+import com.isg.taskflow.ui.admin.AdminActivity;
 import com.isg.taskflow.ui.auth.LoginActivity;
 
 public class ProfileActivity extends AppCompatActivity {
@@ -44,6 +45,10 @@ public class ProfileActivity extends AppCompatActivity {
         userRemoteSource = new FirestoreUserRemoteSource();
 
         binding.s2ProfileBtnSave.setOnClickListener(v -> saveProfile());
+        binding.s2ProfileBtnAdmin.setOnClickListener(v -> {
+            Intent intent = new Intent(ProfileActivity.this, AdminActivity.class);
+            startActivity(intent);
+        });
         binding.s2ProfileBtnLogout.setOnClickListener(v -> confirmLogout());
     }
 

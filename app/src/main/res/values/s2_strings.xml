@@ -50,4 +50,10 @@
     <string name="s2_admin_categories_section">Catégories communes</string>
     <string name="s2_hint_new_category">Nom de la nouvelle catégorie</string>
     <string name="s2_btn_add_category">Ajouter</string>
+    <string name="s2_btn_delete">Supprimer</string>
+    <string name="s2_btn_change_role">Changer rôle</string>
+    <string name="s2_admin_access_denied">Accès refusé : cet espace est réservé aux administrateurs.</string>
+    <string name="s2_admin_role_updated">Rôle utilisateur mis à jour.</string>
+    <string name="s2_admin_category_added">Catégorie ajoutée avec succès.</string>
+    <string name="s2_admin_category_deleted">Catégorie supprimée.</string>
 </resources>
