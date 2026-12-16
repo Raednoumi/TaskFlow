@@ -1,9 +1,38 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.TaskFlow" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Base.Theme.TaskFlow"
+        parent="Theme.Material3.DayNight.NoActionBar">
+
+        <!-- Primary colors -->
+        <item name="colorPrimary">@color/common_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/common_primary_light</item>
+        <item name="colorOnPrimaryContainer">@color/common_primary_dark</item>
+
+        <!-- Secondary colors -->
+        <item name="colorSecondary">@color/common_secondary</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <!-- Background -->
+        <item name="android:colorBackground">@color/common_background</item>
+        <item name="colorOnBackground">@color/common_text_primary</item>
+
+        <!-- Surfaces -->
+        <item name="colorSurface">@color/common_surface</item>
+        <item name="colorOnSurface">@color/common_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/common_text_secondary</item>
+
+        <!-- Error colors -->
+        <item name="colorError">@color/common_error</item>
+        <item name="colorOnError">@color/white</item>
+
+        <!-- System bars -->
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
     </style>
 
     <style name="Theme.TaskFlow" parent="Base.Theme.TaskFlow" />
+
 </resources>
