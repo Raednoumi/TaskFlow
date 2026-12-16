@@ -29,3 +29,5 @@ Thumbs.db
 keystore.properties
 secrets.properties
 .env
+# Firebase config
+google-services.json
