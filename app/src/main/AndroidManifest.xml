@@ -21,6 +21,17 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.TaskFlow">
+
+        <activity
+            android:name="com.isg.taskflow.ui.auth.LoginActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name="com.isg.taskflow.ui.auth.RegisterActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name="com.isg.taskflow.ui.main.MainActivity"
             android:exported="true"

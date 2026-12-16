@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Authentification -->
+    <string name="s2_login_title">Connexion à TaskFlow</string>
+    <string name="s2_login_subtitle">Connectez-vous pour synchroniser vos tâches et votre temps</string>
+    <string name="s2_register_title">Créer un compte</string>
+    <string name="s2_register_subtitle">Rejoignez TaskFlow pour organiser votre productivité</string>
+    <string name="s2_hint_full_name">Nom complet</string>
+    <string name="s2_hint_email">Adresse e-mail</string>
+    <string name="s2_hint_password">Mot de passe (6 caractères min.)</string>
+    <string name="s2_hint_confirm_password">Confirmer le mot de passe</string>
+    <string name="s2_btn_login">Se connecter</string>
+    <string name="s2_btn_register">Créer mon compte</string>
+    <string name="s2_btn_forgot_password">Mot de passe oublié ?</string>
+    <string name="s2_link_to_register">Pas encore de compte ? S\'inscrire</string>
+    <string name="s2_link_to_login">Déjà un compte ? Se connecter</string>
+    <string name="s2_reset_dialog_title">Réinitialiser le mot de passe</string>
+    <string name="s2_reset_dialog_message">Entrez votre adresse e-mail pour recevoir un lien de réinitialisation.</string>
+    <string name="s2_btn_send">Envoyer</string>
+    <string name="s2_btn_cancel">Annuler</string>
+    <string name="s2_reset_email_sent">Un e-mail de réinitialisation a été envoyé à votre adresse.</string>
+
+    <!-- Validation et erreurs -->
+    <string name="s2_err_name_required">Veuillez saisir votre nom complet.</string>
+    <string name="s2_err_email_required">Veuillez saisir votre adresse e-mail.</string>
+    <string name="s2_err_email_invalid">Format d\'adresse e-mail invalide.</string>
+    <string name="s2_err_password_required">Veuillez saisir un mot de passe.</string>
+    <string name="s2_err_password_short">Le mot de passe doit contenir au moins 6 caractères.</string>
+    <string name="s2_err_password_mismatch">Les mots de passe ne correspondent pas.</string>
+    <string name="s2_loading">Chargement en cours…</string>
+
+    <!-- Profil et préférences -->
+    <string name="s2_profile_title">Mon Profil</string>
+    <string name="s2_profile_role_label">Rôle du compte</string>
+    <string name="s2_profile_notifications">Activer les notifications et rappels</string>
+    <string name="s2_btn_save_profile">Enregistrer les modifications</string>
+    <string name="s2_btn_logout">Se déconnecter</string>
+    <string name="s2_profile_saved">Profil mis à jour avec succès.</string>
+
+    <!-- Administration -->
+    <string name="s2_admin_title">Espace Administrateur</string>
+    <string name="s2_admin_subtitle">Gestion des utilisateurs et des catégories communes</string>
+    <string name="s2_admin_users_section">Utilisateurs enregistrés</string>
+    <string name="s2_admin_categories_section">Catégories communes</string>
+    <string name="s2_hint_new_category">Nom de la nouvelle catégorie</string>
+    <string name="s2_btn_add_category">Ajouter</string>
+</resources>
