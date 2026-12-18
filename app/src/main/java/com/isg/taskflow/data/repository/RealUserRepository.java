@@ -19,6 +19,7 @@ import com.isg.taskflow.data.local.EntityMapper;
 import com.isg.taskflow.data.local.entity.UserEntity;
 import com.isg.taskflow.data.remote.FirebaseAuthManager;
 import com.isg.taskflow.data.remote.FirestoreUserRemoteSource;
+import com.isg.taskflow.service.sync.SyncScheduler;
 
 public class RealUserRepository implements UserRepository {
 
@@ -135,6 +136,8 @@ public class RealUserRepository implements UserRepository {
                     if (isNetworkAvailable()) {
                         pushProfileToRemoteSilently(uid, cleanName, cleanPhoto,
                                 notificationsEnabled, writeTimestamp);
+                    } else {
+                        SyncScheduler.enqueuePendingSync(appContext);
                     }
                 } catch (Exception e) {
                     notifyError(cb, "IO_ERROR", "Erreur lors de la mise à jour locale du profil.");
@@ -164,6 +167,7 @@ public class RealUserRepository implements UserRepository {
 
     @Override
     public void signOut(Callback<Void> cb) {
+        SyncScheduler.cancelAllSyncWork(appContext);
         authManager.signOut();
         notifySuccess(cb, null);
     }
@@ -189,7 +193,8 @@ public class RealUserRepository implements UserRepository {
 
                     @Override
                     public void onError(String code, String message) {
-                        // La modification reste en attente (PENDING) pour WorkManager
+                        // La modification reste en attente (PENDING) et WorkManager reprend la main
+                        SyncScheduler.enqueuePendingSync(appContext);
                     }
                 });
     }

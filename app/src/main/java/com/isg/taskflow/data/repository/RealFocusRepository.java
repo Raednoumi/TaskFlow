@@ -16,6 +16,7 @@ import com.isg.taskflow.data.local.DatabaseProvider;
 import com.isg.taskflow.data.local.EntityMapper;
 import com.isg.taskflow.data.local.entity.FocusSessionEntity;
 import com.isg.taskflow.data.local.entity.TaskEntity;
+import com.isg.taskflow.service.sync.SyncScheduler;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,11 +28,13 @@ public class RealFocusRepository implements FocusRepository {
     private static final String ENTITY_SESSION = "SESSION";
     private static final String ENTITY_TASK = "TASK";
 
+    private final Context appContext;
     private final AppDatabase db;
     private final Handler mainHandler;
 
     public RealFocusRepository(@NonNull Context context) {
-        this.db = DatabaseProvider.getDatabase(context.getApplicationContext());
+        this.appContext = context.getApplicationContext();
+        this.db = DatabaseProvider.getDatabase(this.appContext);
         this.mainHandler = new Handler(Looper.getMainLooper());
     }
 
@@ -74,6 +77,7 @@ public class RealFocusRepository implements FocusRepository {
         DatabaseProvider.getExecutor().execute(() -> {
             String[] errorOut = new String[2];
             FocusSession[] savedOut = new FocusSession[1];
+            boolean[] shouldScheduleSync = new boolean[1];
 
             try {
                 db.runInTransaction(() -> {
@@ -114,6 +118,7 @@ public class RealFocusRepository implements FocusRepository {
                             DatabaseProvider.enqueuePendingSync(db, ENTITY_TASK, cleanTaskId, activeUid, "UPSERT");
                         }
                         DatabaseProvider.enqueuePendingSync(db, ENTITY_SESSION, finalSessionId, activeUid, "UPSERT");
+                        shouldScheduleSync[0] = true;
                         savedOut[0] = EntityMapper.toDomain(entity);
                     } else {
                         FocusSessionEntity reread = db.focusSessionDao().getSessionById(finalSessionId);
@@ -124,6 +129,9 @@ public class RealFocusRepository implements FocusRepository {
                 if (errorOut[0] != null) {
                     notifyError(cb, errorOut[0], errorOut[1]);
                     return;
+                }
+                if (shouldScheduleSync[0]) {
+                    SyncScheduler.enqueuePendingSync(appContext);
                 }
                 notifySuccess(cb, savedOut[0]);
             } catch (Exception e) {

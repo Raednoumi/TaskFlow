@@ -16,6 +16,7 @@ import com.isg.taskflow.data.local.AppDatabase;
 import com.isg.taskflow.data.local.DatabaseProvider;
 import com.isg.taskflow.data.local.EntityMapper;
 import com.isg.taskflow.data.local.entity.TaskEntity;
+import com.isg.taskflow.service.sync.SyncScheduler;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,11 +27,13 @@ public class RealTaskRepository implements TaskRepository {
     private static final String SYNC_PENDING = "PENDING";
     private static final String ENTITY_TASK = "TASK";
 
+    private final Context appContext;
     private final AppDatabase db;
     private final Handler mainHandler;
 
     public RealTaskRepository(@NonNull Context context) {
-        this.db = DatabaseProvider.getDatabase(context.getApplicationContext());
+        this.appContext = context.getApplicationContext();
+        this.db = DatabaseProvider.getDatabase(this.appContext);
         this.mainHandler = new Handler(Looper.getMainLooper());
     }
 
@@ -115,6 +118,7 @@ public class RealTaskRepository implements TaskRepository {
                     notifyError(cb, "CONFLICT", "Une tâche avec cet identifiant existe déjà.");
                     return;
                 }
+                SyncScheduler.enqueuePendingSync(appContext);
                 notifySuccess(cb, EntityMapper.toDomain(prepared));
             } catch (SQLiteConstraintException e) {
                 notifyError(cb, "CONFLICT", "Une tâche avec cet identifiant existe déjà.");
@@ -188,6 +192,7 @@ public class RealTaskRepository implements TaskRepository {
                     notifyError(cb, "NOT_FOUND", "Tâche introuvable ou supprimée.");
                     return;
                 }
+                SyncScheduler.enqueuePendingSync(appContext);
                 notifySuccess(cb, EntityMapper.toDomain(updatedHolder[0]));
             } catch (Exception e) {
                 notifyError(cb, "IO_ERROR", "Erreur lors de la mise à jour locale de la tâche.");
@@ -227,6 +232,7 @@ public class RealTaskRepository implements TaskRepository {
                     notifyError(cb, "NOT_FOUND", "Tâche introuvable ou déjà supprimée.");
                     return;
                 }
+                SyncScheduler.enqueuePendingSync(appContext);
                 notifySuccess(cb, null);
             } catch (Exception e) {
                 notifyError(cb, "IO_ERROR", "Erreur lors de la suppression locale de la tâche.");
