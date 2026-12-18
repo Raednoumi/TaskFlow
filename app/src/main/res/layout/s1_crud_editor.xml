@@ -1,0 +1,26 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingVertical="8dp">
+        <EditText android:id="@+id/s1_name" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:inputType="textCapSentences" android:hint="@string/s1_crud_name"/>
+        <EditText android:id="@+id/s1_description" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:inputType="textMultiLine" android:hint="@string/s1_crud_description"/>
+        <EditText android:id="@+id/s1_category" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:inputType="textCapWords" android:hint="@string/s1_crud_category"/>
+        <EditText android:id="@+id/s1_duration" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:inputType="number" android:hint="@string/s1_crud_duration"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:labelFor="@+id/s1_priority" android:text="@string/s1_crud_priority"/>
+        <Spinner android:id="@+id/s1_priority" android:layout_width="match_parent" android:layout_height="48dp"
+            android:entries="@array/s1_crud_priorities"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:labelFor="@+id/s1_state" android:text="@string/s1_crud_state"/>
+        <Spinner android:id="@+id/s1_state" android:layout_width="match_parent" android:layout_height="48dp"
+            android:entries="@array/s1_crud_states"/>
+        <Button android:id="@+id/s1_due" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textAllCaps="false"/>
+        <CheckBox android:id="@+id/s1_alert" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/s1_crud_alert"/>
+    </LinearLayout>
+</ScrollView>

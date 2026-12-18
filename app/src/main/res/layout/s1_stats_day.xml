@@ -1,0 +1,13 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:gravity="center_vertical" android:paddingVertical="6dp">
+    <TextView android:id="@+id/s1_day" android:layout_width="wrap_content"
+        android:minWidth="74dp" android:layout_height="wrap_content" android:textSize="13sp"/>
+    <ProgressBar android:id="@+id/s1_bar" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="0dp" android:layout_weight="1" android:layout_height="14dp"
+        android:progressTint="#0D9488" android:progressBackgroundTint="#44808080"
+        android:saveEnabled="false" android:max="1000" android:importantForAccessibility="no"/>
+    <TextView android:id="@+id/s1_minutes" android:layout_width="wrap_content"
+        android:minWidth="72dp" android:layout_height="wrap_content" android:gravity="end"
+        android:textSize="13sp" android:textStyle="bold"/>
+</LinearLayout>

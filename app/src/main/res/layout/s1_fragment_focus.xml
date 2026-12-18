@@ -1,47 +1,49 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp">
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Mode Focus"
-        android:textSize="26sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/tvTimer"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="25:00"
-        android:textSize="60sp"
-        android:textStyle="bold"
-        android:layout_marginTop="32dp"
-        android:layout_marginBottom="32dp" />
-
-    <Button
-        android:id="@+id/btnStart"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Démarrer" />
-
-    <Button
-        android:id="@+id/btnPause"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Pause"
-        android:layout_marginTop="12dp" />
-
-    <Button
-        android:id="@+id/btnReset"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Réinitialiser"
-        android:layout_marginTop="12dp" />
-
-</LinearLayout>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/s1_pomo_heading" android:textStyle="bold" android:textSize="26sp"
+            android:textColor="?android:attr/textColorPrimary"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/s1_pomo_intro" android:layout_marginBottom="16dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/s1_pomo_task" android:textStyle="bold"/>
+        <Button android:id="@+id/s1_pick" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/s1_pomo_pick" android:textAllCaps="false" android:saveEnabled="false"/>
+        <TextView android:id="@+id/s1_notice" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:accessibilityLiveRegion="polite"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginVertical="12dp" android:orientation="vertical" android:padding="16dp"
+            android:background="@drawable/s1_pomo_panel" android:gravity="center">
+            <TextView android:id="@+id/s1_phase" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textStyle="bold" android:gravity="center"
+                android:text="@string/s1_pomo_ready" android:accessibilityLiveRegion="polite"/>
+            <TextView android:id="@+id/tvTimer" android:layout_width="match_parent"
+                android:layout_height="96dp" android:gravity="center" android:fontFamily="sans-serif-medium"
+                android:textSize="64sp" android:textColor="?android:attr/textColorPrimary"
+                android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMaxTextSize="68sp"
+                android:autoSizeMinTextSize="20sp" android:text="25:00"/>
+            <ProgressBar android:id="@+id/s1_elapsed" style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent" android:layout_height="12dp"
+                android:progressTint="#14B8A6" android:max="1000" android:saveEnabled="false"/>
+            <Button android:id="@+id/s1_duration" style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAllCaps="false"/>
+        </LinearLayout>
+        <Button android:id="@+id/btnStart"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/s1_pomo_start" android:textAllCaps="false" android:saveEnabled="false"/>
+        <Button android:id="@+id/btnPause"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone"
+            android:text="@string/s1_pomo_pause" android:textAllCaps="false" android:saveEnabled="false"/>
+        <Button android:id="@+id/s1_finish" style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone"
+            android:text="@string/s1_pomo_end" android:textAllCaps="false" android:saveEnabled="false"/>
+        <Button android:id="@+id/btnReset" style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone"
+            android:text="@string/s1_pomo_reset" android:textAllCaps="false" android:saveEnabled="false"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:textSize="12sp" android:text="@string/s1_pomo_footer"/>
+    </LinearLayout>
+</ScrollView>

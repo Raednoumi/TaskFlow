@@ -1,25 +1,26 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp">
-
-    <TextView
-        android:id="@+id/tvTasksTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Mes tâches"
-        android:textSize="24sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Gérez vos tâches quotidiennes"
-        android:textSize="18sp" />
-
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingTop="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:text="@string/s1_crud_title" android:textStyle="bold" android:textSize="24sp"
+            android:textColor="?android:attr/textColorPrimary"/>
+        <Button android:id="@+id/s1_add" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/s1_crud_add" android:textAllCaps="false"/>
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/s1_crud_demo" android:textSize="12sp"/>
+    <EditText android:id="@+id/s1_query" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="48dp" android:inputType="text" android:maxLines="1" android:imeOptions="actionDone"
+        android:hint="@string/s1_crud_search"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <Spinner android:id="@+id/s1_filter" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="48dp" android:entries="@array/s1_crud_filters" android:contentDescription="@string/s1_crud_filter"/>
+        <Spinner android:id="@+id/s1_sort" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="48dp" android:entries="@array/s1_crud_sorts" android:contentDescription="@string/s1_crud_sort"/>
+    </LinearLayout>
+    <TextView android:id="@+id/s1_empty" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:padding="16dp" android:text="@string/s1_crud_loading"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/s1_list"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
 </LinearLayout>
