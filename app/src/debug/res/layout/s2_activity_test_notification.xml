@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/s2_testnotif_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/s2_background"
+    android:fillViewport="true"
+    tools:ignore="HardcodedText">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="[DEBUG] Test Notifications"
+            android:textColor="@color/s2_primary"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="12dp"
+            android:text="Test de AndroidReminderService : permissions, rappel, déplacement, annulation et fin Pomodoro."
+            android:textColor="@color/s2_text_secondary"
+            android:textSize="13sp" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardBackgroundColor="@color/s2_surface"
+            app:cardCornerRadius="12dp"
+            app:strokeColor="@color/s2_secondary"
+            app:strokeWidth="1dp">
+
+            <TextView
+                android:id="@+id/s2_testnotif_tv_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="4dp"
+                android:padding="12dp"
+                android:text="État des permissions : chargement..."
+                android:textColor="@color/s2_text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/s2_testnotif_btn_permission"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="1. Demander permission POST_NOTIFICATIONS" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/s2_testnotif_btn_settings"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Ouvrir paramètres alarme exacte / notifications"
+            android:textSize="12sp"
+            app:strokeColor="@color/s2_primary" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/s2_testnotif_btn_schedule_10s"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="2. Programmer rappel (+10 sec)"
+            app:backgroundTint="@color/s2_primary"
+            app:cornerRadius="10dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/s2_testnotif_btn_move_25s"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="3. Déplacer le même rappel (+25 sec)"
+            app:backgroundTint="@color/s2_secondary"
+            app:cornerRadius="10dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/s2_testnotif_btn_cancel"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="4. Annuler le rappel"
+            android:textColor="@color/s2_error"
+            app:cornerRadius="10dp"
+            app:strokeColor="@color/s2_error" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/s2_testnotif_btn_focus_end"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="5. Tester notification fin Pomodoro" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            app:cardBackgroundColor="@color/s2_surface"
+            app:cardCornerRadius="12dp"
+            app:strokeColor="@color/s2_border"
+            app:strokeWidth="1dp">
+
+            <TextView
+                android:id="@+id/s2_testnotif_tv_log"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="4dp"
+                android:padding="14dp"
+                android:text="Journal : prêt."
+                android:textColor="@color/s2_text_primary"
+                android:textSize="12sp" />
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</ScrollView>
