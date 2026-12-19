@@ -1,29 +1,7 @@
-<?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-
-    <item
-        android:id="@+id/nav_home"
-        android:icon="@drawable/s1_ic_home"
-        android:title="Accueil" />
-
-    <item
-        android:id="@+id/nav_tasks"
-        android:icon="@drawable/s1_ic_tasks"
-        android:title="Tâches" />
-
-    <item
-        android:id="@+id/nav_calendar"
-        android:icon="@drawable/s1_ic_calendar"
-        android:title="Calendrier" />
-
-    <item
-        android:id="@+id/nav_focus"
-        android:icon="@drawable/s1_ic_focus"
-        android:title="Focus" />
-
-    <item
-        android:id="@+id/nav_statistics"
-        android:icon="@drawable/s1_ic_statistics"
-        android:title="Statistiques" />
-
+    <item android:id="@+id/nav_home" android:icon="@drawable/s1_ic_home" android:title="@string/s1_v_home"/>
+    <item android:id="@+id/nav_tasks" android:icon="@drawable/s1_ic_tasks" android:title="@string/s1_v_tasks"/>
+    <item android:id="@+id/nav_calendar" android:icon="@drawable/s1_ic_calendar" android:title="@string/s1_v_calendar"/>
+    <item android:id="@+id/nav_focus" android:icon="@drawable/s1_ic_focus" android:title="@string/s1_v_focus"/>
+    <item android:id="@+id/nav_statistics" android:icon="@drawable/s1_ic_statistics" android:title="@string/s1_v_statistics"/>
 </menu>

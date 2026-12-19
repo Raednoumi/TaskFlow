@@ -1,0 +1,30 @@
+<resources>
+    <style name="S1VisualOverlay" parent="">
+        <item name="colorPrimary">@color/s1_v_brand</item>
+        <item name="colorOnPrimary">@color/s1_v_onbrand</item>
+        <item name="colorSecondary">@color/s1_v_green</item>
+        <item name="colorSecondaryContainer">@color/s1_v_soft</item>
+        <item name="colorOnSecondaryContainer">@color/s1_v_brand</item>
+        <item name="colorSurface">@color/s1_v_card</item>
+        <item name="colorOnSurface">@color/s1_v_ink</item>
+        <item name="colorOnSurfaceVariant">@color/s1_v_muted</item>
+        <item name="colorOutline">@color/s1_v_muted</item>
+        <item name="colorControlActivated">@color/s1_v_brand</item>
+        <item name="android:textColorPrimary">@color/s1_v_ink</item>
+        <item name="android:textColorSecondary">@color/s1_v_muted</item>
+        <item name="android:colorAccent">@color/s1_v_brand</item>
+        <item name="android:colorBackground">@color/s1_v_bg</item>
+    </style>
+    <style name="S1VisualLabel" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">11sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <string name="s1_v_mark">TaskFlow</string>
+    <string name="s1_v_home">Accueil</string>
+    <string name="s1_v_tasks">Tâches</string>
+    <string name="s1_v_calendar">Agenda</string>
+    <string name="s1_v_focus">Focus</string>
+    <string name="s1_v_statistics">Stats</string>
+    <string name="s1_v_default_time">25:00</string>
+    <string name="s1_v_options">⋮</string>
+</resources>

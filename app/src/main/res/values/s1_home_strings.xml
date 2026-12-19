@@ -1,0 +1,34 @@
+<resources>
+    <string name="s1_home_default">Bienvenue sur TaskFlow</string>
+    <string name="s1_home_greeting">Bonjour, %1$s</string>
+    <string name="s1_home_refresh">Actualiser</string>
+    <string name="s1_home_loading">Chargement de votre journée…</string>
+    <string name="s1_home_error">Tableau de bord indisponible • %1$s</string>
+    <string name="s1_home_signin">Connectez-vous pour afficher votre journée.</string>
+    <string name="s1_home_today">Échéances du jour</string>
+    <string name="s1_home_percent">%1$d %%</string>
+    <string name="s1_home_done">Terminées • %1$d sur %2$d</string>
+    <string name="s1_home_empty">Aucune échéance aujourd’hui</string>
+    <string name="s1_home_minutes">Focus aujourd’hui • %1$d min</string>
+    <string name="s1_home_late">En retard, toutes dates • %1$d</string>
+    <string name="s1_home_next">Par où commencer ?</string>
+    <string name="s1_home_first">Ajoutez votre première tâche</string>
+    <string name="s1_home_clear">Toutes vos tâches sont terminées.</string>
+    <string name="s1_home_no_action">Vous pouvez planifier la suite dans Tâches.</string>
+    <string name="s1_home_prepare">Préparer cette tâche dans Focus</string>
+    <string name="s1_home_busy">Une séance est déjà ouverte. Votre sélection actuelle est conservée.</string>
+    <string name="s1_home_high">Priorité haute</string>
+    <string name="s1_home_medium">Priorité moyenne</string>
+    <string name="s1_home_low">Priorité basse</string>
+    <string name="s1_home_overdue">échéance dépassée</string>
+    <string name="s1_home_soon">échéance dans 2 h ou moins</string>
+    <string name="s1_home_due">à faire aujourd’hui</string>
+    <string name="s1_home_future">échéance à venir</string>
+    <string name="s1_home_why">%1$s • %2$s\n%3$s</string>
+    <string name="s1_home_tasks">Mes tâches</string>
+    <string name="s1_home_stats">Statistiques</string>
+    <string name="s1_home_agenda">Encore à faire aujourd’hui</string>
+    <string name="s1_home_row">%1$s   •   %2$s</string>
+    <string name="s1_home_finished">Toutes les tâches du jour sont terminées.</string>
+    <string name="s1_home_more">Voir la journée dans Calendrier</string>
+</resources>

@@ -1,26 +1,238 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp">
-
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:theme="@style/S1VisualOverlay"
+        android:background="@color/s1_v_bg">
+  <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:paddingHorizontal="18dp"
+        android:paddingVertical="16dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="2dp">
+      <ImageView
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:background="@drawable/s1_v_mark"
+        android:src="@drawable/s1_v_tick"
+        android:padding="4dp"
+        android:importantForAccessibility="no" />
+      <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_v_mark"
+        android:textColor="@color/s1_v_brand"
+        android:textStyle="bold"
+        android:textSize="17sp"
+        android:layout_marginStart="8dp"
+        android:layout_weight="1" />
+      <Button
+        android:id="@+id/s1_reload" style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAllCaps="false"
+        android:text="@string/s1_home_refresh"
+        android:minHeight="48dp"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp" />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical">
+      <TextView
+        android:id="@+id/s1_date"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:textStyle="normal"
+        android:textColor="@color/s1_v_muted"
+        android:layout_marginBottom="4dp" />
+    </LinearLayout>
     <TextView
         android:id="@+id/tvDashboardTitle"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Bienvenue sur TaskFlow"
         android:textSize="24sp"
         android:textStyle="bold"
-        android:gravity="center" />
-
+        android:textColor="@color/s1_v_ink"
+        android:text="@string/s1_home_default"
+        android:letterSpacing="-0.025" />
     <TextView
-        android:layout_width="wrap_content"
+        android:id="@+id/s1_notice"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:text="Votre tableau de bord"
-        android:textSize="18sp" />
-
-</LinearLayout>
+        android:accessibilityLiveRegion="polite"
+        android:text="@string/s1_home_loading"
+        android:textColor="@color/s1_v_muted" />
+    <LinearLayout
+        android:id="@+id/s1_content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="14dp"
+        android:padding="18dp"
+        android:background="@drawable/s1_v_banner">
+        <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_home_today"
+        android:textColor="#E0E7FF"
+        android:textStyle="bold" />
+        <TextView
+        android:id="@+id/s1_percent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="36sp"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold" />
+        <ProgressBar
+        android:id="@+id/s1_progress" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="16dp"
+        android:max="100"
+        android:progressTint="#5EEAD4"
+        android:progressBackgroundTint="#55FFFFFF"
+        android:saveEnabled="false"
+        android:importantForAccessibility="no" />
+        <TextView
+        android:id="@+id/s1_done"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FFFFFF"
+        android:layout_marginTop="4dp" />
+        <TextView
+        android:id="@+id/s1_minutes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FFFFFF"
+        android:layout_marginTop="6dp" />
+        <TextView
+        android:id="@+id/s1_late"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FEF3C7"
+        android:layout_marginTop="6dp" />
+      </LinearLayout>
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/s1_v_card"
+        android:layout_marginTop="12dp"
+        android:padding="16dp">
+        <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_home_next"
+        android:textStyle="bold"
+        android:textColor="@color/s1_v_brand"
+        android:drawableStart="@drawable/s1_v_spark"
+        android:drawablePadding="8dp"
+        android:gravity="center_vertical" />
+        <TextView
+        android:id="@+id/s1_recommendation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:textSize="20sp"
+        android:textColor="@color/s1_v_ink"
+        android:layout_marginTop="6dp" />
+        <TextView
+        android:id="@+id/s1_reason"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:lineSpacingExtra="3dp"
+        android:textColor="@color/s1_v_muted" />
+        <Button
+        android:id="@+id/s1_prepare"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:textAllCaps="false"
+        android:text="@string/s1_home_prepare"
+        android:minHeight="54dp"
+        android:textSize="16sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp" />
+      </LinearLayout>
+      <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:text="@string/s1_home_agenda"
+        android:textColor="@color/s1_v_ink" />
+      <TextView
+        android:id="@+id/s1_agenda_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:lineSpacingExtra="6dp"
+        android:textSize="15sp"
+        android:textColor="@color/s1_v_ink"
+        android:background="@drawable/s1_v_card"
+        android:padding="15dp" />
+      <Button
+        android:id="@+id/s1_calendar" style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_home_more"
+        android:textAllCaps="false"
+        android:minHeight="48dp"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp" />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp">
+      <Button
+        android:id="@+id/s1_tasks" style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="4dp"
+        android:text="@string/s1_home_tasks"
+        android:textAllCaps="false"
+        android:minHeight="48dp"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp" />
+      <Button
+        android:id="@+id/s1_stats" style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:text="@string/s1_home_stats"
+        android:textAllCaps="false"
+        android:minHeight="48dp"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp" />
+    </LinearLayout>
+  </LinearLayout>
+</ScrollView>

@@ -18,6 +18,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.isg.taskflow.R;
+import com.isg.taskflow.ui.location.TaskLocation;
 import com.isg.taskflow.core.contract.Callback;
 import com.isg.taskflow.core.di.AppContainer;
 import com.isg.taskflow.core.model.Task;
@@ -33,6 +34,20 @@ public class TasksFragment extends Fragment {
     private final SimpleDateFormat date = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.FRANCE);
     private S1FragmentTasksBinding screen;
     private TasksViewModel model;
+    private TaskLocation location;
+    private TaskAttachments attachments;
+
+    @Override public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        location = new TaskLocation(this);
+        attachments = new TaskAttachments(AppContainer.media(this));
+    }
+
+    @Override public void onStop() {
+        attachments.stopAudio();
+        location.stop();
+        super.onStop();
+    }
     private AlertDialog dialog;
     private android.app.Dialog picker;
     private final Rows rows = new Rows();
@@ -65,6 +80,8 @@ public class TasksFragment extends Fragment {
 
     @Override public void onResume() { super.onResume(); refresh(); }
     @Override public void onDestroyView() {
+        attachments.detach();
+        location.detach();
         if (picker != null) picker.dismiss();
         if (dialog != null) dialog.dismiss();
         picker = null;
@@ -72,6 +89,11 @@ public class TasksFragment extends Fragment {
         screen.s1List.setAdapter(null);
         screen = null;
         super.onDestroyView();
+    }
+
+    @Override public void onDestroy() {
+        attachments.release();
+        super.onDestroy();
     }
 
     private void message(String text) {
@@ -141,17 +163,26 @@ public class TasksFragment extends Fragment {
         @Override public void onBindViewHolder(Holder holder, int position) {
             Task t = data.get(position);
             holder.row.s1Name.setText(t.title);
-            holder.row.s1Details.setText(details(t));
+            String summary = details(t);
+            if (t.photoUri != null) summary += " • " + getString(R.string.s1_media_photo);
+            if (t.audioUri != null) summary += " • " + getString(R.string.s1_media_audio);
+            holder.row.s1Details.setText(summary);
             holder.itemView.setOnClickListener(v -> actions(t));
         }
     }
 
     private void actions(Task t) {
-        String[] labels = {getString(R.string.s1_crud_edit),
+        String[] actions = {getString(R.string.s1_crud_edit),
                 getString(done(t) ? R.string.s1_crud_reopen : R.string.s1_crud_done),
                 getString(R.string.s1_crud_share), getString(R.string.s1_crud_remove)};
+        String[] labels = actions;
+        if (location.present(t)) {
+            labels = Arrays.copyOf(actions, actions.length + 1);
+            labels[4] = getString(R.string.s1_loc_map);
+        }
         dialog = new AlertDialog.Builder(requireContext()).setTitle(t.title)
                 .setItems(labels, (d,i) -> {
+                    if (i == 4) { location.showMap(t); return; }
                     if (i == 2) { share(t); return; }
                     if (i == 3) { confirmDelete(t); return; }
                     // Always work on a fresh copy. Cancel leaves the list intact.
@@ -192,6 +223,8 @@ public class TasksFragment extends Fragment {
 
     private void edit(Task t, boolean creating) {
         S1CrudEditorBinding form = S1CrudEditorBinding.inflate(getLayoutInflater());
+        location.attach(form, t);
+        attachments.attach(form, t);
         form.s1Name.setText(t.title);
         form.s1Description.setText(t.description);
         form.s1Category.setText(t.category);
@@ -222,6 +255,12 @@ public class TasksFragment extends Fragment {
                 .setTitle(creating ? R.string.s1_crud_new : R.string.s1_crud_edit)
                 .setView(form.getRoot()).setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.s1_crud_save, null).create();
+        editor.setOnDismissListener(d -> {
+            if (dialog == editor) {
+                attachments.detach();
+                location.detach();
+            }
+        });
         dialog = editor;
         editor.show();
         editor.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
@@ -240,6 +279,7 @@ public class TasksFragment extends Fragment {
                 form.s1Duration.setError(getString(R.string.s1_crud_invalid));
                 return;
             }
+            if (!location.apply(t) || !attachments.apply(t)) return;
             t.status = STATES[form.s1State.getSelectedItemPosition()];
             long deadline = due.getTimeInMillis();
             if (form.s1Alert.isChecked() && !done(t)) {
@@ -259,6 +299,7 @@ public class TasksFragment extends Fragment {
             t.estimatedMinutes = minutes;
             t.priority = PRIORITIES[form.s1Priority.getSelectedItemPosition()];
             t.dueAt = deadline;
+            attachments.lock(true);
             v.setEnabled(false);
             editor.setCancelable(false);
             editor.getButton(AlertDialog.BUTTON_NEGATIVE).setEnabled(false);
@@ -286,6 +327,7 @@ public class TasksFragment extends Fragment {
 
             @Override public void onError(String code, String text) {
                 if (editor != null && editor.isShowing()) {
+                    attachments.lock(false);
                     editor.setCancelable(true);
                     editor.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(true);
                     editor.getButton(AlertDialog.BUTTON_NEGATIVE).setEnabled(true);

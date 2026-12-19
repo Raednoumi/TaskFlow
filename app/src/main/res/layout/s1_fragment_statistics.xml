@@ -1,65 +1,187 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:fillViewport="true">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:padding="16dp">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:gravity="center_vertical">
-            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
-                android:text="@string/s1_stats_heading" android:textSize="23sp" android:textStyle="bold"
-                android:textColor="?android:attr/textColorPrimary"/>
-            <Button android:id="@+id/s1_reload" android:layout_width="wrap_content"
-                android:layout_height="wrap_content" android:text="@string/s1_stats_reload"
-                android:textAllCaps="false"/>
-        </LinearLayout>
-        <RadioGroup android:id="@+id/s1_range" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:orientation="horizontal">
-            <RadioButton android:id="@+id/s1_day_only" android:layout_width="0dp" android:layout_weight="1"
-                android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/s1_stats_today"/>
-            <RadioButton android:id="@+id/s1_week" android:layout_width="0dp" android:layout_weight="1"
-                android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/s1_stats_week"/>
-        </RadioGroup>
-        <TextView android:id="@+id/s1_period" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:accessibilityLiveRegion="polite" android:text="@string/s1_stats_load"/>
-        <LinearLayout android:id="@+id/s1_tasks_panel" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="12dp"
-            android:background="@drawable/s1_stats_panel" android:padding="16dp">
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:text="@string/s1_stats_task_title" android:textSize="17sp" android:textStyle="bold"/>
-            <TextView android:id="@+id/tvProgressPercentage" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:textStyle="bold" android:textSize="42sp"
-                android:textColor="?android:attr/textColorPrimary"/>
-            <ProgressBar android:id="@+id/progressTasks" style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent" android:layout_height="18dp" android:max="100"
-                android:progressTint="#7165E8" android:progressBackgroundTint="#44808080"
-                android:saveEnabled="false" android:importantForAccessibility="no"/>
-            <TextView android:id="@+id/tvCompletedTasks" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textStyle="bold"/>
-            <TextView android:id="@+id/s1_status" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="8dp" android:lineSpacingExtra="3dp"/>
-            <TextView android:id="@+id/s1_late" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textStyle="bold"/>
-        </LinearLayout>
-        <LinearLayout android:id="@+id/s1_focus_panel" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="12dp"
-            android:background="@drawable/s1_stats_panel" android:padding="16dp">
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:text="@string/s1_stats_focus_title" android:textSize="17sp" android:textStyle="bold"/>
-            <TextView android:id="@+id/tvFocusTime" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:textStyle="bold" android:textSize="30sp"
-                android:textColor="?android:attr/textColorPrimary"/>
-            <TextView android:id="@+id/s1_count" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-            <TextView android:id="@+id/s1_short" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:text="@string/s1_stats_short"/>
-        </LinearLayout>
-        <LinearLayout android:id="@+id/s1_history" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:orientation="vertical" android:paddingVertical="18dp">
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:text="@string/s1_stats_history" android:textStyle="bold" android:textSize="17sp"/>
-            <LinearLayout android:id="@+id/s1_days" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginVertical="8dp"/>
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:text="@string/s1_stats_caption" android:textSize="12sp"/>
-        </LinearLayout>
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:theme="@style/S1VisualOverlay"
+        android:background="@color/s1_v_bg">
+  <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:paddingHorizontal="18dp"
+        android:paddingVertical="16dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical">
+      <TextView
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_stats_heading"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="@color/s1_v_ink"
+        android:letterSpacing="-0.025" />
+      <Button
+        android:id="@+id/s1_reload"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_stats_reload"
+        android:textAllCaps="false" style="@style/Widget.Material3.Button.OutlinedButton"
+        android:minHeight="48dp"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp" />
     </LinearLayout>
+    <RadioGroup
+        android:id="@+id/s1_range"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@drawable/s1_v_soft"
+        android:paddingHorizontal="6dp"
+        android:layout_marginVertical="8dp">
+      <RadioButton
+        android:id="@+id/s1_day_only"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:text="@string/s1_stats_today" />
+      <RadioButton
+        android:id="@+id/s1_week"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:text="@string/s1_stats_week" />
+    </RadioGroup>
+    <TextView
+        android:id="@+id/s1_period"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:text="@string/s1_stats_load"
+        android:textColor="@color/s1_v_green"
+        android:fontFamily="sans-serif-medium" />
+    <LinearLayout
+        android:id="@+id/s1_tasks_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/s1_v_card"
+        android:padding="16dp">
+      <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_stats_task_title"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:textColor="@color/s1_v_ink" />
+      <TextView
+        android:id="@+id/tvProgressPercentage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:textSize="42sp"
+        android:textColor="@color/s1_v_brand" />
+      <ProgressBar
+        android:id="@+id/progressTasks" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="18dp"
+        android:max="100"
+        android:progressTint="@color/s1_v_brand"
+        android:progressBackgroundTint="@color/s1_v_line"
+        android:saveEnabled="false"
+        android:importantForAccessibility="no" />
+      <TextView
+        android:id="@+id/tvCompletedTasks"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textStyle="bold"
+        android:textColor="@color/s1_v_ink" />
+      <TextView
+        android:id="@+id/s1_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:lineSpacingExtra="3dp"
+        android:textColor="@color/s1_v_muted" />
+      <TextView
+        android:id="@+id/s1_late"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textStyle="bold"
+        android:textColor="@color/s1_v_warn"
+        android:background="@drawable/s1_v_alert"
+        android:padding="10dp" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/s1_focus_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/s1_v_card"
+        android:padding="16dp">
+      <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_stats_focus_title"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:textColor="@color/s1_v_ink" />
+      <TextView
+        android:id="@+id/tvFocusTime"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:textSize="30sp"
+        android:textColor="@color/s1_v_green" />
+      <TextView
+        android:id="@+id/s1_count"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/s1_v_green"
+        android:fontFamily="sans-serif-medium" />
+      <TextView
+        android:id="@+id/s1_short"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_stats_short"
+        android:textColor="@color/s1_v_muted" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/s1_history"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingVertical="18dp">
+      <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_stats_history"
+        android:textStyle="bold"
+        android:textSize="17sp"
+        android:textColor="@color/s1_v_ink" />
+      <LinearLayout
+        android:id="@+id/s1_days"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginVertical="8dp" />
+      <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_stats_caption"
+        android:textSize="12sp"
+        android:textColor="@color/s1_v_muted" />
+    </LinearLayout>
+  </LinearLayout>
 </ScrollView>

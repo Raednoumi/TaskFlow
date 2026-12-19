@@ -1,0 +1,24 @@
+<resources>
+    <string name="s1_media_heading">Pièces jointes</string>
+    <string name="s1_media_help">Une photo et une note vocale par tâche. Enregistrez la tâche pour conserver vos modifications.</string>
+    <string name="s1_media_simulation">Simulation • Aucun fichier réel, aucune capture et aucun son.</string>
+    <string name="s1_media_capture">Prendre une photo</string>
+    <string name="s1_media_replace">Remplacer la photo</string>
+    <string name="s1_media_remove_photo">Retirer la photo</string>
+    <string name="s1_media_record">Enregistrer une note vocale</string>
+    <string name="s1_media_rerecord">Remplacer la note vocale</string>
+    <string name="s1_media_stop">Terminer la note</string>
+    <string name="s1_media_play">Écouter</string>
+    <string name="s1_media_stop_play">Arrêter la lecture</string>
+    <string name="s1_media_remove_audio">Retirer la note</string>
+    <string name="s1_media_photo">Photo</string>
+    <string name="s1_media_audio">Note vocale</string>
+    <string name="s1_media_empty">Aucune pièce jointe</string>
+    <string name="s1_media_busy">Opération en cours…</string>
+    <string name="s1_media_recording">Enregistrement en cours. Terminez la note avant de sauvegarder.</string>
+    <string name="s1_media_playing">Lecture demandée</string>
+    <string name="s1_media_missing">Le service a renvoyé une référence vide. Réessayez.</string>
+    <string name="s1_media_wait">Terminez la note ou attendez la fin de l’opération.</string>
+    <string name="s1_media_unavailable">Aperçu indisponible sur cet appareil.</string>
+    <string name="s1_media_preview">Aperçu de la photo jointe</string>
+</resources>

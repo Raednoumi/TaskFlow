@@ -1,26 +1,102 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingTop="12dp">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
-        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
-            android:text="@string/s1_crud_title" android:textStyle="bold" android:textSize="24sp"
-            android:textColor="?android:attr/textColorPrimary"/>
-        <Button android:id="@+id/s1_add" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="@string/s1_crud_add" android:textAllCaps="false"/>
-    </LinearLayout>
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/s1_crud_demo" android:textSize="12sp"/>
-    <EditText android:id="@+id/s1_query" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:minHeight="48dp" android:inputType="text" android:maxLines="1" android:imeOptions="actionDone"
-        android:hint="@string/s1_crud_search"/>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-        <Spinner android:id="@+id/s1_filter" android:layout_width="0dp" android:layout_weight="1"
-            android:layout_height="48dp" android:entries="@array/s1_crud_filters" android:contentDescription="@string/s1_crud_filter"/>
-        <Spinner android:id="@+id/s1_sort" android:layout_width="0dp" android:layout_weight="1"
-            android:layout_height="48dp" android:entries="@array/s1_crud_sorts" android:contentDescription="@string/s1_crud_sort"/>
-    </LinearLayout>
-    <TextView android:id="@+id/s1_empty" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:gravity="center" android:padding="16dp" android:text="@string/s1_crud_loading"/>
-    <androidx.recyclerview.widget.RecyclerView android:id="@+id/s1_list"
-        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="12dp"
+        android:theme="@style/S1VisualOverlay"
+        android:background="@color/s1_v_bg">
+  <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical">
+    <TextView
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_crud_title"
+        android:textStyle="bold"
+        android:textSize="24sp"
+        android:textColor="@color/s1_v_ink"
+        android:letterSpacing="-0.025" />
+    <Button
+        android:id="@+id/s1_add"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_crud_add"
+        android:textAllCaps="false"
+        android:minHeight="48dp"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp" />
+  </LinearLayout>
+  <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_crud_demo"
+        android:textSize="12sp"
+        android:textColor="@color/s1_v_green"
+        android:background="@drawable/s1_v_badge"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="7dp"
+        android:layout_marginTop="5dp" />
+  <EditText
+        android:id="@+id/s1_query"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="50dp"
+        android:inputType="text"
+        android:maxLines="1"
+        android:imeOptions="actionDone"
+        android:hint="@string/s1_crud_search"
+        android:background="@drawable/s1_v_input"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="12dp"
+        android:textColor="@color/s1_v_ink"
+        android:textColorHint="@color/s1_v_muted"
+        android:textSize="15sp"
+        android:layout_marginTop="9dp"
+        android:drawableStart="@drawable/s1_v_search"
+        android:drawablePadding="10dp" />
+  <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="6dp"
+        android:background="@drawable/s1_v_soft"
+        android:paddingHorizontal="3dp">
+    <Spinner
+        android:id="@+id/s1_filter"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="48dp"
+        android:entries="@array/s1_crud_filters"
+        android:contentDescription="@string/s1_crud_filter"
+        android:popupBackground="@color/s1_v_card" />
+    <Spinner
+        android:id="@+id/s1_sort"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="48dp"
+        android:entries="@array/s1_crud_sorts"
+        android:contentDescription="@string/s1_crud_sort"
+        android:popupBackground="@color/s1_v_card" />
+  </LinearLayout>
+  <TextView
+        android:id="@+id/s1_empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="15dp"
+        android:text="@string/s1_crud_loading"
+        android:textColor="@color/s1_v_ink"
+        android:background="@drawable/s1_v_card"
+        android:layout_marginTop="10dp" />
+  <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/s1_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp" />
 </LinearLayout>
