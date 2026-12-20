@@ -1,7 +1,7 @@
 <resources>
     <string name="s1_media_heading">Pièces jointes</string>
     <string name="s1_media_help">Une photo et une note vocale par tâche. Enregistrez la tâche pour conserver vos modifications.</string>
-    <string name="s1_media_simulation">Simulation • Aucun fichier réel, aucune capture et aucun son.</string>
+    <string name="s1_media_simulation">Photos et notes vocales enregistrées localement sur cet appareil.</string>
     <string name="s1_media_capture">Prendre une photo</string>
     <string name="s1_media_replace">Remplacer la photo</string>
     <string name="s1_media_remove_photo">Retirer la photo</string>

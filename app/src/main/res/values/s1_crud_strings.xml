@@ -1,7 +1,7 @@
 <resources>
     <string name="s1_crud_title">Mes tâches</string>
     <string name="s1_crud_add">+ Ajouter</string>
-    <string name="s1_crud_demo">Simulation • Les tâches restent en mémoire pendant cette session.</string>
+    <string name="s1_crud_demo">Synchronisation locale et Firebase Firestore activée.</string>
     <string name="s1_crud_search">Rechercher un titre, une catégorie…</string>
     <string name="s1_crud_empty">Aucune tâche. Appuyez sur « + Ajouter » pour commencer.</string>
     <string name="s1_crud_none">Aucun résultat. Changez la recherche ou le filtre.</string>

@@ -123,6 +123,6 @@
     <string name="s1_loading">Chargement…</string>
 
     <!-- Mock mode -->
-    <string name="s1_mock_mode">Mode démonstration — Données simulées</string>
+    <string name="s1_mock_mode">Mode connecté — Room &amp; Firebase</string>
 
 </resources>

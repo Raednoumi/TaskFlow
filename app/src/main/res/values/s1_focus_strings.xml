@@ -27,7 +27,7 @@
     <string name="s1_pomo_duration">Durée • %1$s</string>
     <string name="s1_pomo_choose_length">Durée de concentration</string>
     <string name="s1_pomo_line">%1$s • %2$s</string>
-    <string name="s1_pomo_footer">Mode simulation • Les séances restent en mémoire. Une séance de moins d’une minute compte pour 0 min.</string>
+    <string name="s1_pomo_footer">Les séances sont sauvegardées localement et synchronisées. Une séance de moins d’une minute compte pour 0 min.</string>
     <string-array name="s1_pomo_options">
         <item>1 min</item><item>15 min</item><item>25 min</item><item>45 min</item>
     </string-array>
