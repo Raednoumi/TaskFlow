@@ -1,0 +1,17 @@
+<resources>
+    <string name="s1_loc_title">Lieu facultatif</string>
+    <string name="s1_loc_label">Nom ou adresse du lieu</string>
+    <string name="s1_loc_attach">Utiliser ma position</string>
+    <string name="s1_loc_clear">Retirer les coordonnées</string>
+    <string name="s1_loc_map">Ouvrir dans Google Maps</string>
+    <string name="s1_loc_none">Saisissez une adresse ou ajoutez une position. La carte utilise les coordonnées en priorité.</string>
+    <string name="s1_loc_search">Recherche de la position…</string>
+    <string name="s1_loc_stop">Arrêter la recherche</string>
+    <string name="s1_loc_denied">Accès refusé. Vous pouvez saisir une adresse ou enregistrer sans position.</string>
+    <string name="s1_loc_unavailable">Position indisponible. Vérifiez la localisation Android ou saisissez une adresse.</string>
+    <string name="s1_loc_saved">Position • %1$s</string>
+    <string name="s1_loc_missing">Saisissez une adresse ou ajoutez une position.</string>
+    <string name="s1_loc_no_app">Aucune application compatible. Installez un navigateur ou une application de cartographie.</string>
+    <string name="s1_loc_explain">Enregistrer associe ce lieu à la tâche. Ouvrir la carte transmet le lieu au service de cartographie.</string>
+    <string name="s1_loc_wait">Attendez la position ou arrêtez la recherche avant d’enregistrer.</string>
+</resources>

@@ -1,0 +1,25 @@
+<resources>
+    <string name="s1_stats_heading">Mes statistiques</string>
+    <string name="s1_stats_reload">Actualiser</string>
+    <string name="s1_stats_today">Aujourd’hui</string>
+    <string name="s1_stats_week">7 derniers jours</string>
+    <string name="s1_stats_period">%1$s au %2$s</string>
+    <string name="s1_stats_task_title">Tâches par échéance</string>
+    <string name="s1_stats_percent">%1$d %%</string>
+    <string name="s1_stats_ratio">Terminées • %1$d sur %2$d</string>
+    <string name="s1_stats_empty_today">Aucune tâche prévue aujourd’hui.</string>
+    <string name="s1_stats_empty_week">Aucune échéance sur ces sept jours.</string>
+    <string name="s1_stats_status">À faire • %1$d\nEn cours • %2$d</string>
+    <string name="s1_stats_overdue">Parmi les tâches ouvertes, %1$d en retard.</string>
+    <string name="s1_stats_focus_title">Temps de concentration</string>
+    <string name="s1_stats_none">Aucune séance enregistrée sur cette période.</string>
+    <string name="s1_stats_count">Séances enregistrées • %1$d</string>
+    <string name="s1_stats_short">Seules les minutes complètes de chaque séance sont comptées.</string>
+    <string name="s1_stats_minutes">%1$d min</string>
+    <string name="s1_stats_hours">%1$d h %2$02d</string>
+    <string name="s1_stats_history">Concentration • 7 derniers jours</string>
+    <string name="s1_stats_caption">Chaque séance est rattachée au jour de son début. Les barres sont proportionnelles au jour le plus long.</string>
+    <string name="s1_stats_load">Chargement…</string>
+    <string name="s1_stats_failure">Données indisponibles • %1$s</string>
+    <string name="s1_stats_changed">La date a changé. Actualisez les statistiques.</string>
+</resources>

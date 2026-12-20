@@ -1,0 +1,44 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:gravity="center_vertical"
+        android:background="@drawable/s1_v_card"
+        android:padding="14dp"
+        android:theme="@style/S1VisualOverlay"
+        android:foreground="?android:attr/selectableItemBackground">
+  <View
+        android:layout_width="4dp"
+        android:layout_height="44dp"
+        android:background="@drawable/s1_v_mark"
+        android:layout_marginEnd="12dp"
+        android:importantForAccessibility="no" />
+  <LinearLayout
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+    <TextView
+        android:id="@+id/s1_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="17sp"
+        android:textColor="@color/s1_v_ink"
+        android:textStyle="bold" />
+    <TextView
+        android:id="@+id/s1_details"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:lineSpacingExtra="3dp"
+        android:textColor="@color/s1_v_muted" />
+  </LinearLayout>
+  <TextView
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:textSize="25sp"
+        android:text="@string/s1_v_options"
+        android:gravity="center"
+        android:contentDescription="@string/s1_crud_actions"
+        android:textColor="@color/s1_v_brand" />
+</LinearLayout>

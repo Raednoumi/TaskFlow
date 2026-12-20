@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/s2_testsync_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/s2_background"
+    android:fillViewport="true"
+    tools:ignore="HardcodedText">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="[DEBUG] Test Synchronisation"
+            android:textColor="@color/s2_primary"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="10dp"
+            android:text="Test Room &lt;-&gt; Firestore via SyncEngine et WorkManager (Offline-First)."
+            android:textColor="@color/s2_text_secondary"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/s2_testsync_btn_login"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:text="1. Login"
+                android:textSize="12sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/s2_testsync_btn_refresh"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:text="Rafraîchir Room"
+                android:textSize="12sp"
+                app:strokeColor="@color/s2_primary" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/s2_testsync_btn_add_task"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="2. Ajouter tâche test (Room + Queue)"
+            app:backgroundTint="@color/s2_primary"
+            app:cornerRadius="10dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/s2_testsync_btn_update_task"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:text="3. Modifier 1ère"
+                android:textSize="12sp"
+                app:strokeColor="@color/s2_secondary" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/s2_testsync_btn_delete_task"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:text="4. Supprimer dernière"
+                android:textColor="@color/s2_error"
+                android:textSize="12sp"
+                app:strokeColor="@color/s2_error" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/s2_testsync_btn_sync_engine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="5. Synchroniser maintenant (SyncEngine)"
+            app:backgroundTint="@color/s2_secondary"
+            app:cornerRadius="10dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/s2_testsync_btn_work_manager"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="6. Lancer via WorkManager (enqueueImmediate)" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/s2_testsync_btn_signout"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Déconnexion (tester un 2e compte)"
+            android:textColor="@color/s2_error"
+            android:textSize="12sp" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:cardBackgroundColor="@color/s2_surface"
+            app:cardCornerRadius="12dp"
+            app:strokeColor="@color/s2_secondary"
+            app:strokeWidth="1dp">
+
+            <TextView
+                android:id="@+id/s2_testsync_tv_work_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="3dp"
+                android:padding="12dp"
+                android:text="WorkManager : en attente d'observation..."
+                android:textColor="@color/s2_text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:cardBackgroundColor="@color/s2_surface"
+            app:cardCornerRadius="12dp"
+            app:strokeColor="@color/s2_border"
+            app:strokeWidth="1dp">
+
+            <TextView
+                android:id="@+id/s2_testsync_tv_local_state"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="3dp"
+                android:padding="12dp"
+                android:text="État local Room : chargement..."
+                android:textColor="@color/s2_text_primary"
+                android:textSize="12sp" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:cardBackgroundColor="@color/s2_surface"
+            app:cardCornerRadius="12dp"
+            app:strokeColor="@color/s2_border"
+            app:strokeWidth="1dp">
+
+            <TextView
+                android:id="@+id/s2_testsync_tv_log"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="3dp"
+                android:padding="12dp"
+                android:text="Journal : prêt."
+                android:textColor="@color/s2_text_secondary"
+                android:textSize="12sp" />
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</ScrollView>

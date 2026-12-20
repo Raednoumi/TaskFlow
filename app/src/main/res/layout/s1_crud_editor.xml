@@ -1,0 +1,282 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:theme="@style/S1VisualOverlay">
+  <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="8dp"
+        android:paddingBottom="18dp">
+    <EditText
+        android:id="@+id/s1_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="50dp"
+        android:inputType="textCapSentences"
+        android:hint="@string/s1_crud_name"
+        android:background="@drawable/s1_v_input"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="12dp"
+        android:textColor="@color/s1_v_ink"
+        android:textColorHint="@color/s1_v_muted"
+        android:textSize="15sp"
+        android:layout_marginTop="9dp" />
+    <EditText
+        android:id="@+id/s1_description"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="50dp"
+        android:inputType="textMultiLine"
+        android:hint="@string/s1_crud_description"
+        android:background="@drawable/s1_v_input"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="12dp"
+        android:textColor="@color/s1_v_ink"
+        android:textColorHint="@color/s1_v_muted"
+        android:textSize="15sp"
+        android:layout_marginTop="9dp" />
+    <EditText
+        android:id="@+id/s1_category"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="50dp"
+        android:inputType="textCapWords"
+        android:hint="@string/s1_crud_category"
+        android:background="@drawable/s1_v_input"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="12dp"
+        android:textColor="@color/s1_v_ink"
+        android:textColorHint="@color/s1_v_muted"
+        android:textSize="15sp"
+        android:layout_marginTop="9dp" />
+    <EditText
+        android:id="@+id/s1_duration"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="50dp"
+        android:inputType="number"
+        android:hint="@string/s1_crud_duration"
+        android:background="@drawable/s1_v_input"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="12dp"
+        android:textColor="@color/s1_v_ink"
+        android:textColorHint="@color/s1_v_muted"
+        android:textSize="15sp"
+        android:layout_marginTop="9dp" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:labelFor="@+id/s1_priority"
+        android:text="@string/s1_crud_priority"
+        android:textColor="@color/s1_v_ink"
+        android:layout_marginTop="12dp"
+        android:textStyle="bold" />
+    <Spinner
+        android:id="@+id/s1_priority"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:entries="@array/s1_crud_priorities"
+        android:popupBackground="@color/s1_v_card" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:labelFor="@+id/s1_state"
+        android:text="@string/s1_crud_state"
+        android:textColor="@color/s1_v_ink"
+        android:layout_marginTop="12dp"
+        android:textStyle="bold" />
+    <Spinner
+        android:id="@+id/s1_state"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:entries="@array/s1_crud_states"
+        android:popupBackground="@color/s1_v_card" />
+    <Button
+        android:id="@+id/s1_due"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAllCaps="false" style="@style/Widget.Material3.Button.OutlinedButton"
+        android:minHeight="48dp"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp"
+        android:layout_marginTop="8dp" />
+    <CheckBox
+        android:id="@+id/s1_alert"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_crud_alert" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:textStyle="bold"
+        android:text="@string/s1_loc_title"
+        android:textColor="@color/s1_v_brand"
+        android:textSize="18sp" />
+    <EditText
+        android:id="@+id/s1_place"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="50dp"
+        android:inputType="textPostalAddress"
+        android:hint="@string/s1_loc_label"
+        android:background="@drawable/s1_v_input"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="12dp"
+        android:textColor="@color/s1_v_ink"
+        android:textColorHint="@color/s1_v_muted"
+        android:textSize="15sp"
+        android:layout_marginTop="9dp" />
+    <TextView
+        android:id="@+id/s1_position"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:textColor="@color/s1_v_muted" />
+    <Button
+        android:id="@+id/s1_locate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAllCaps="false"
+        android:text="@string/s1_loc_attach"
+        android:minHeight="48dp"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp" />
+    <Button
+        android:id="@+id/s1_clear_location" style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAllCaps="false"
+        android:text="@string/s1_loc_clear"
+        android:minHeight="48dp"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="12sp"
+        android:text="@string/s1_loc_explain"
+        android:textColor="@color/s1_v_muted" />
+    <Button
+        android:id="@+id/s1_preview_map" style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAllCaps="false"
+        android:text="@string/s1_loc_map"
+        android:minHeight="48dp"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:textStyle="bold"
+        android:textSize="18sp"
+        android:text="@string/s1_media_heading"
+        android:textColor="@color/s1_v_brand" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_media_help"
+        android:textSize="13sp"
+        android:textColor="@color/s1_v_muted" />
+    <TextView
+        android:id="@+id/s1_media_mode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_media_simulation"
+        android:textStyle="bold"
+        android:layout_marginVertical="6dp"
+        android:textColor="@color/s1_v_green"
+        android:background="@drawable/s1_v_badge"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="7dp"
+        android:layout_marginTop="5dp"
+        android:textSize="12sp" />
+    <TextView
+        android:id="@+id/s1_attachments"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:textColor="@color/s1_v_green"
+        android:fontFamily="sans-serif-medium" />
+    <ImageView
+        android:id="@+id/s1_preview"
+        android:layout_width="match_parent"
+        android:layout_height="156dp"
+        android:contentDescription="@string/s1_media_preview"
+        android:visibility="gone"
+        android:scaleType="fitCenter" />
+    <TextView
+        android:id="@+id/s1_media_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:textColor="@color/s1_v_muted" />
+    <Button
+        android:id="@+id/s1_camera" style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAllCaps="false"
+        android:text="@string/s1_media_capture"
+        android:minHeight="48dp"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp" />
+    <Button
+        android:id="@+id/s1_drop_photo" style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAllCaps="false"
+        android:text="@string/s1_media_remove_photo"
+        android:minHeight="48dp"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp" />
+    <Button
+        android:id="@+id/s1_record" style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAllCaps="false"
+        android:text="@string/s1_media_record"
+        android:minHeight="48dp"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp" />
+    <Button
+        android:id="@+id/s1_play" style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAllCaps="false"
+        android:text="@string/s1_media_play"
+        android:minHeight="48dp"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp" />
+    <Button
+        android:id="@+id/s1_drop_audio" style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAllCaps="false"
+        android:text="@string/s1_media_remove_audio"
+        android:minHeight="48dp"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp" />
+  </LinearLayout>
+</ScrollView>

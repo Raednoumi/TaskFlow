@@ -1,0 +1,46 @@
+<resources>
+    <string name="s1_crud_title">Mes tâches</string>
+    <string name="s1_crud_add">+ Ajouter</string>
+    <string name="s1_crud_demo">Synchronisation locale et Firebase Firestore activée.</string>
+    <string name="s1_crud_search">Rechercher un titre, une catégorie…</string>
+    <string name="s1_crud_empty">Aucune tâche. Appuyez sur « + Ajouter » pour commencer.</string>
+    <string name="s1_crud_none">Aucun résultat. Changez la recherche ou le filtre.</string>
+    <string name="s1_crud_filter">Filtrer les tâches</string>
+    <string name="s1_crud_sort">Trier les tâches</string>
+    <string name="s1_crud_actions">Actions de la tâche</string>
+    <string name="s1_crud_edit">Modifier</string>
+    <string name="s1_crud_new">Nouvelle tâche</string>
+    <string name="s1_crud_save">Enregistrer</string>
+    <string name="s1_crud_remove">Supprimer</string>
+    <string name="s1_crud_delete">Supprimer « %1$s » ?</string>
+    <string name="s1_crud_done">Terminer</string>
+    <string name="s1_crud_reopen">Rouvrir</string>
+    <string name="s1_crud_share">Partager</string>
+    <string name="s1_crud_no_share">Aucune application de partage disponible.</string>
+    <string name="s1_crud_late">En retard</string>
+    <string name="s1_crud_name">Titre obligatoire</string>
+    <string name="s1_crud_description">Description</string>
+    <string name="s1_crud_category">Catégorie</string>
+    <string name="s1_crud_general">Général</string>
+    <string name="s1_crud_duration">Durée estimée en minutes</string>
+    <string name="s1_crud_invalid">Entrez un nombre entier positif ou zéro.</string>
+    <string name="s1_crud_priority">Priorité</string>
+    <string name="s1_crud_state">Statut</string>
+    <string name="s1_crud_due">Échéance • %1$s</string>
+    <string name="s1_crud_alert">Rappel 15 min avant</string>
+    <string name="s1_crud_future">Choisissez une échéance dans plus de 15 minutes ou décochez le rappel.</string>
+    <string name="s1_crud_warning">Tâche enregistrée. Problème de rappel • %1$s</string>
+    <string name="s1_crud_loading">Chargement…</string>
+    <string-array name="s1_crud_filters">
+        <item>Toutes</item><item>À faire</item><item>En cours</item><item>Terminées</item><item>En retard</item><item>Du jour</item>
+    </string-array>
+    <string-array name="s1_crud_sorts">
+        <item>Échéance</item><item>Priorité</item><item>Titre A–Z</item>
+    </string-array>
+    <string-array name="s1_crud_priorities">
+        <item>Haute</item><item>Moyenne</item><item>Basse</item>
+    </string-array>
+    <string-array name="s1_crud_states">
+        <item>À faire</item><item>En cours</item><item>Terminée</item>
+    </string-array>
+</resources>

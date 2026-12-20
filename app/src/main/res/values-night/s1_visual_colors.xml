@@ -1,0 +1,14 @@
+<resources>
+    <color name="s1_v_bg">#101426</color>
+    <color name="s1_v_card">#1C2339</color>
+    <color name="s1_v_ink">#F1F4FF</color>
+    <color name="s1_v_muted">#BCC6DF</color>
+    <color name="s1_v_line">#394362</color>
+    <color name="s1_v_brand">#BDB7FF</color>
+    <color name="s1_v_onbrand">#201952</color>
+    <color name="s1_v_soft">#34315E</color>
+    <color name="s1_v_green">#70E2C9</color>
+    <color name="s1_v_mint">#123F40</color>
+    <color name="s1_v_warn">#FFAF98</color>
+    <color name="s1_v_peach">#482A31</color>
+</resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Spacing -->
+    <dimen name="s1_spacing_xs">4dp</dimen>
+    <dimen name="s1_spacing_sm">8dp</dimen>
+    <dimen name="s1_spacing_md">16dp</dimen>
+    <dimen name="s1_spacing_lg">24dp</dimen>
+    <dimen name="s1_spacing_xl">32dp</dimen>
+
+    <!-- Screen margins -->
+    <dimen name="s1_screen_padding">16dp</dimen>
+    <dimen name="s1_section_spacing">24dp</dimen>
+
+    <!-- Text sizes -->
+    <dimen name="s1_text_title">28sp</dimen>
+    <dimen name="s1_text_subtitle">20sp</dimen>
+    <dimen name="s1_text_body">16sp</dimen>
+    <dimen name="s1_text_small">14sp</dimen>
+    <dimen name="s1_text_caption">12sp</dimen>
+
+    <!-- Buttons -->
+    <dimen name="s1_button_min_height">52dp</dimen>
+    <dimen name="s1_button_corner_radius">12dp</dimen>
+    <dimen name="s1_button_padding">16dp</dimen>
+
+    <!-- Cards -->
+    <dimen name="s1_card_corner_radius">16dp</dimen>
+    <dimen name="s1_card_elevation">2dp</dimen>
+    <dimen name="s1_card_padding">16dp</dimen>
+    <dimen name="s1_card_spacing">12dp</dimen>
+
+    <!-- Input fields -->
+    <dimen name="s1_input_min_height">56dp</dimen>
+    <dimen name="s1_input_corner_radius">12dp</dimen>
+
+    <!-- Icons -->
+    <dimen name="s1_icon_small">20dp</dimen>
+    <dimen name="s1_icon_medium">24dp</dimen>
+    <dimen name="s1_icon_large">32dp</dimen>
+    <dimen name="s1_touch_target">48dp</dimen>
+
+    <!-- Progress indicators -->
+    <dimen name="s1_progress_height">8dp</dimen>
+    <dimen name="s1_timer_size">220dp</dimen>
+    <dimen name="s1_timer_text_size">48sp</dimen>
+
+</resources>

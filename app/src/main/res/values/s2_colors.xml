@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="s2_primary">#4F46E5</color>
+    <color name="s2_primary_dark">#3730A3</color>
+    <color name="s2_secondary">#14B8A6</color>
+    <color name="s2_background">#F8FAFC</color>
+    <color name="s2_surface">#FFFFFF</color>
+    <color name="s2_text_primary">#0F172A</color>
+    <color name="s2_text_secondary">#475569</color>
+    <color name="s2_error">#DC2626</color>
+    <color name="s2_success">#16A34A</color>
+    <color name="s2_border">#CBD5E1</color>
+</resources>
