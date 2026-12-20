@@ -1,5 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- Default colors -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Main colors -->
+    <color name="common_primary">#4F46E5</color>
+    <color name="common_primary_dark">#3730A3</color>
+    <color name="common_primary_light">#E0E7FF</color>
+    <color name="common_secondary">#7C3AED</color>
+
+    <!-- Background and surfaces -->
+    <color name="common_background">#F8FAFC</color>
+    <color name="common_surface">#FFFFFF</color>
+    <color name="common_divider">#E2E8F0</color>
+
+    <!-- Text colors -->
+    <color name="common_text_primary">#0F172A</color>
+    <color name="common_text_secondary">#475569</color>
+
+    <!-- Status colors -->
+    <color name="common_success">#16A34A</color>
+    <color name="common_warning">#F59E0B</color>
+    <color name="common_error">#DC2626</color>
+
+    <!-- Task priorities -->
+    <color name="s1_priority_high">#DC2626</color>
+    <color name="s1_priority_medium">#F59E0B</color>
+    <color name="s1_priority_low">#16A34A</color>
+
 </resources>

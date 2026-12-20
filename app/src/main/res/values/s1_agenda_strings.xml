@@ -1,0 +1,18 @@
+<resources>
+    <string name="s1_agenda_heading">Calendrier</string>
+    <string name="s1_agenda_today">Aujourd’hui</string>
+    <string name="s1_agenda_empty">Aucune échéance ce jour-là. Pour ajouter une tâche, ouvrez l’onglet Tâches.</string>
+    <string name="s1_agenda_loading">Chargement des tâches…</string>
+    <string name="s1_agenda_retry">Réessayer</string>
+    <string name="s1_agenda_summary">Terminées • %1$d sur %2$d</string>
+    <string name="s1_agenda_details">%1$s • %2$s • %3$s</string>
+    <string name="s1_agenda_late">En retard</string>
+    <string name="s1_agenda_high">Priorité haute</string>
+    <string name="s1_agenda_medium">Priorité moyenne</string>
+    <string name="s1_agenda_low">Priorité basse</string>
+    <string name="s1_agenda_completed">Terminée</string>
+    <string name="s1_agenda_pending">À faire</string>
+    <string name="s1_agenda_started">En cours</string>
+    <string name="s1_agenda_general">Général</string>
+    <string name="s1_agenda_minutes">%1$d min</string>
+</resources>

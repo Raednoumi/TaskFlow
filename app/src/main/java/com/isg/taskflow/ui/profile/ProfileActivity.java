@@ -21,6 +21,9 @@ import com.isg.taskflow.data.remote.FirestoreUserRemoteSource;
 import com.isg.taskflow.databinding.S2ActivityProfileBinding;
 import com.isg.taskflow.ui.admin.AdminActivity;
 import com.isg.taskflow.ui.auth.LoginActivity;
+import com.isg.taskflow.core.di.AppContainer;
+import com.isg.taskflow.service.notification.AndroidReminderService;
+import com.isg.taskflow.service.sync.SyncScheduler;
 
 public class ProfileActivity extends AppCompatActivity {
 
@@ -131,6 +134,16 @@ public class ProfileActivity extends AppCompatActivity {
                 .setTitle(R.string.s2_logout_confirm_title)
                 .setMessage(R.string.s2_logout_confirm_msg)
                 .setPositiveButton(R.string.s2_btn_logout, (dialog, which) -> {
+                    String uid = null;
+                    if (currentUser != null && currentUser.id != null) {
+                        uid = currentUser.id;
+                    } else if (authManager.getCurrentFirebaseUser() != null) {
+                        uid = authManager.getCurrentFirebaseUser().getUid();
+                    }
+                    SyncScheduler.cancelAllSyncWork(this);
+                    if (uid != null && AppContainer.reminders() instanceof AndroidReminderService) {
+                        ((AndroidReminderService) AppContainer.reminders()).cancelAllForUser(uid);
+                    }
                     authManager.signOut();
                     Toast.makeText(this, "Déconnexion réussie.", Toast.LENGTH_SHORT).show();
                     redirectToLogin();

@@ -1,0 +1,34 @@
+<resources>
+    <string name="s1_pomo_heading">Mode Focus</string>
+    <string name="s1_pomo_intro">Une tâche à la fois. Chaque minute complète compte.</string>
+    <string name="s1_pomo_task">Tâche à travailler</string>
+    <string name="s1_pomo_pick">Choisir une tâche</string>
+    <string name="s1_pomo_empty">Ajoutez une tâche dans l’onglet Tâches ou rouvrez une tâche terminée.</string>
+    <string name="s1_pomo_loading">Chargement des tâches…</string>
+    <string name="s1_pomo_reload">Actualiser les tâches</string>
+    <string name="s1_pomo_start">Démarrer</string>
+    <string name="s1_pomo_pause">Pause</string>
+    <string name="s1_pomo_resume">Reprendre</string>
+    <string name="s1_pomo_reset">Réinitialiser</string>
+    <string name="s1_pomo_end">Terminer et enregistrer</string>
+    <string name="s1_pomo_discard">Abandonner cette séance sans enregistrer le temps écoulé ?</string>
+    <string name="s1_pomo_drop">Abandonner</string>
+    <string name="s1_pomo_ready">Prêt à commencer</string>
+    <string name="s1_pomo_work">Concentration</string>
+    <string name="s1_pomo_paused">Séance en pause</string>
+    <string name="s1_pomo_saving">Enregistrement…</string>
+    <string name="s1_pomo_saved">Séance enregistrée • %1$d min</string>
+    <string name="s1_pomo_failed">Séance non confirmée • %1$s</string>
+    <string name="s1_pomo_retry">Réessayer la sauvegarde</string>
+    <string name="s1_pomo_break">Prendre 5 min de pause</string>
+    <string name="s1_pomo_resting">Pause de récupération</string>
+    <string name="s1_pomo_next">Nouvelle séance</string>
+    <string name="s1_pomo_alarm_error">Alerte indisponible • %1$s</string>
+    <string name="s1_pomo_duration">Durée • %1$s</string>
+    <string name="s1_pomo_choose_length">Durée de concentration</string>
+    <string name="s1_pomo_line">%1$s • %2$s</string>
+    <string name="s1_pomo_footer">Mode simulation • Les séances restent en mémoire. Une séance de moins d’une minute compte pour 0 min.</string>
+    <string-array name="s1_pomo_options">
+        <item>1 min</item><item>15 min</item><item>25 min</item><item>45 min</item>
+    </string-array>
+</resources>

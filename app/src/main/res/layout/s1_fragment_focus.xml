@@ -1,0 +1,164 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:theme="@style/S1VisualOverlay"
+        android:background="@color/s1_v_bg">
+  <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp"
+        android:paddingHorizontal="18dp"
+        android:paddingVertical="16dp">
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_pomo_heading"
+        android:textStyle="bold"
+        android:textSize="24sp"
+        android:textColor="@color/s1_v_ink"
+        android:letterSpacing="-0.025" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_pomo_intro"
+        android:layout_marginBottom="16dp"
+        android:textColor="@color/s1_v_muted"
+        android:layout_marginTop="4dp" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_pomo_task"
+        android:textStyle="bold"
+        android:textColor="@color/s1_v_ink" />
+    <Button
+        android:id="@+id/s1_pick"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_pomo_pick"
+        android:textAllCaps="false"
+        android:saveEnabled="false" style="@style/Widget.Material3.Button.OutlinedButton"
+        android:minHeight="48dp"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp" />
+    <TextView
+        android:id="@+id/s1_notice"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:textColor="@color/s1_v_muted" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="12dp"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:background="@drawable/s1_v_banner"
+        android:gravity="center">
+      <TextView
+        android:id="@+id/s1_phase"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:text="@string/s1_pomo_ready"
+        android:accessibilityLiveRegion="polite"
+        android:textColor="#B7FFF0"
+        android:letterSpacing="0.04"
+        android:textSize="15sp" />
+      <TextView
+        android:id="@+id/tvTimer"
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:gravity="center"
+        android:fontFamily="sans-serif-medium"
+        android:textSize="64sp"
+        android:textColor="#FFFFFF"
+        android:maxLines="1"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMaxTextSize="68sp"
+        android:autoSizeMinTextSize="20sp"
+        android:text="@string/s1_v_default_time" />
+      <ProgressBar
+        android:id="@+id/s1_elapsed" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="12dp"
+        android:progressTint="#5EEAD4"
+        android:max="1000"
+        android:saveEnabled="false"
+        android:progressBackgroundTint="#55FFFFFF" />
+      <Button
+        android:id="@+id/s1_duration" style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAllCaps="false"
+        android:minHeight="48dp"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp"
+        android:textColor="#FFFFFF" />
+    </LinearLayout>
+    <Button
+        android:id="@+id/btnStart"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/s1_pomo_start"
+        android:textAllCaps="false"
+        android:saveEnabled="false"
+        android:minHeight="54dp"
+        android:textSize="16sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp" />
+    <Button
+        android:id="@+id/btnPause"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:text="@string/s1_pomo_pause"
+        android:textAllCaps="false"
+        android:saveEnabled="false"
+        android:minHeight="54dp"
+        android:textSize="16sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp" />
+    <Button
+        android:id="@+id/s1_finish" style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:text="@string/s1_pomo_end"
+        android:textAllCaps="false"
+        android:saveEnabled="false"
+        android:minHeight="48dp"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp" />
+    <Button
+        android:id="@+id/btnReset" style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:text="@string/s1_pomo_reset"
+        android:textAllCaps="false"
+        android:saveEnabled="false"
+        android:minHeight="48dp"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0"
+        android:paddingHorizontal="14dp" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textSize="12sp"
+        android:text="@string/s1_pomo_footer"
+        android:textColor="@color/s1_v_muted" />
+  </LinearLayout>
+</ScrollView>
